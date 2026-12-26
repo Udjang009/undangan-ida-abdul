@@ -570,18 +570,11 @@ body.locked {
 }
 
 .hero-date {
-  margin: 34px 0 18px;
-  font-size: 0.92rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-accent);
+  display: none;
 }
 
 .hero-photo-frame {
-  position: relative;
-  max-width: 320px;
-  margin: 0 auto;
-  padding-bottom: 52px;
+  margin-top: 28px;
 }
 
 .hero-photo-wrap {
@@ -615,11 +608,18 @@ body.locked {
   padding-top: 24px;
 }
 
+.section-kicker,
+.address-title {
+  font-family: "Mea Culpa", cursive;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 9.5vw, 2.7rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .section-kicker {
-  margin: 0 0 16px;
-  font-size: 0.85rem;
-  letter-spacing: 0.24em;
-  color: var(--text-accent);
+  margin-bottom: 10px;
 }
 
 .date-stack {
@@ -746,6 +746,7 @@ body.locked {
   font-size: 0.85rem;
   letter-spacing: 0.2em;
   color: var(--text-accent);
+  margin-bottom: 6px;
 }
 
 .address-text {
@@ -1336,4 +1337,42 @@ body.locked .invitation-wrapper {
 
 .dove-img {
   filter: none;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100%;
+}
+
+.cover-inner {
+  height: 100%; /* ikut tinggi aktual .cover-screen (inset: 0), anti kepotong bar Chrome */
+  padding: calc(clamp(16px, 3vh, 36px) + env(safe-area-inset-top, 0px))
+           16px
+           calc(clamp(12px, 2vh, 24px) + env(safe-area-inset-bottom, 0px));
+  padding: calc(clamp(16px, 3svh, 36px) + env(safe-area-inset-top, 0px))
+           16px
+           calc(clamp(12px, 2svh, 24px) + env(safe-area-inset-bottom, 0px));
+}
+
+.cover-stage {
+  padding-top: clamp(20px, 4vh, 52px);
+  padding-top: clamp(20px, 4svh, 52px);
+}
+
+/* Di HP pendek, ukuran merpati ikut mengecil tipis agar tidak menabrak teks */
+.dove-fly-wrap {
+  width: min(92vw, 390px, 48vh);
+  width: min(92vw, 390px, 48svh);
+}
+
+/* Jarak bawah proporsional (~14% tinggi layar) di atas garis navigasi HP */
+.cover-bottom {
+  padding-bottom: clamp(48px, 14vh, 130px);
+  padding-bottom: clamp(48px, 14svh, 130px);
+}
+
+/* Jika link personal (?to=Nama) aktif & kotak Kepada Yth. muncul, otomatis agak turun biar tetap pas */
+.cover-bottom:has(#cover-guest-box:not(.hidden)) {
+  padding-bottom: clamp(16px, 5vh, 48px);
+  padding-bottom: clamp(16px, 5svh, 48px);
 }
