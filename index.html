@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Ida &amp; Abdul</title>
+  <meta name="description" content="Undangan Pernikahan Nur Wakhidah (Ida) &amp; Muhamad Abdul Khafid (Abdul) — Minggu, 10 Januari 2027" />
+
+  <!-- Google Fonts: Mea Culpa & Jomolhari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jomolhari&family=Mea+Culpa&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="locked">
+
+  <!-- Hidden YouTube Player Host -->
+  <div id="yt-player-wrap" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Cover Screen: Halaman Utama -->
+  <section id="cover-screen" class="cover-screen" aria-label="Pembuka Undangan">
+    <img src="assets/bg-cover.png" alt="" class="cover-bg-full" />
+
+    <div class="cover-inner">
+      <div class="cover-stage">
+        <button id="open-letter-btn" class="dove-trigger" type="button" aria-label="Buka Undangan">
+          <span class="dove-fly-wrap">
+            <img src="assets/dove-letter.png" alt="Merpati membawa surat undangan" class="dove-img" />
+            <span class="click-letter-label">Click the Letter</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="cover-bottom">
+        <p class="cover-invited">You Are Invited</p>
+        <p class="cover-eyebrow">The Wedding of</p>
+        <h1 class="cover-names font-script">Ida &amp; Abdul</h1>
+
+        <div id="cover-guest-box" class="cover-guest hidden">
+          <p class="guest-label">Kepada Yth.</p>
+          <p id="cover-guest-name" class="guest-name">Bapak/Ibu/Saudara/i</p>
+          <p class="guest-sub">Mohon maaf apabila ada kesalahan penulisan nama atau gelar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transition Overlay: Animasi Kartu Keluar dari Amplop -->
+  <div id="transition-overlay" class="transition-overlay" aria-hidden="true">
+    <div class="envelope-stage">
+      <div class="env-back"></div>
+      <div class="env-flap"></div>
+      <div class="env-letter"></div>
+      <img src="assets/envelope-bottom.png" alt="" class="env-front-img" />
+    </div>
+  </div>
+
+  <!-- Halaman Isi Undangan -->
+  <main id="invitation-wrapper" class="invitation-wrapper" aria-hidden="true">
+    <!-- Layer langit & awan di belakang kertas transparan -->
+    <div class="page-sky-bg" aria-hidden="true">
+      <img src="assets/bg-cover.png" alt="" class="bg-full" />
+    </div>
+    
+    <div class="invitation-stage">
+      <article class="invitation-paper">
+
+        <!-- Section 1: Mempelai -->
+        <section class="section section-couple reveal">
+          <p class="opening-verse">
+            &ldquo;Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat kebesaran Allah.&rdquo;
+            <span class="verse-ref">QS. Adz-Dzariyat: 49</span>
+          </p>
+
+          <div class="person-block">
+            <p class="role-label">The Bride</p>
+            <h2 id="bride-nick" class="nick-name font-script"></h2>
+            <p id="bride-full" class="full-name"></p>
+            <p id="bride-parents" class="parents-text"></p>
+            <p id="bride-address" class="address-mini"></p>
+          </div>
+
+          <p class="ampersand font-script">&amp;</p>
+
+          <div class="person-block">
+            <p class="role-label">The Groom</p>
+            <h2 id="groom-nick" class="nick-name font-script"></h2>
+            <p id="groom-full" class="full-name"></p>
+            <p id="groom-parents" class="parents-text"></p>
+            <p id="groom-address" class="address-mini"></p>
+          </div>
+
+          <p id="hero-date" class="hero-date"></p>
+
+          <div class="hero-photo-frame">
+            <figure class="hero-photo-wrap">
+              <img id="hero-photo" src="assets/foto-hero.jpeg" alt="Foto Ida dan Abdul" />
+            </figure>
+            <img src="assets/ornamen-pita.png" alt="" class="ornamen-pita" aria-hidden="true" />
+          </div>
+        </section>
+
+        <!-- Section 2: Save the Date, Countdown, Akad/Resepsi, Alamat -->
+        <section class="section section-date reveal">
+          <p class="section-kicker">SAVE THE DATE</p>
+
+          <div class="date-stack">
+            <span id="std-day-num" class="std-day-num"></span>
+            <span id="std-month" class="std-month"></span>
+            <span id="std-year" class="std-year"></span>
+            <span id="std-day-name" class="std-day-name"></span>
+          </div>
+
+          <div class="countdown-grid" aria-label="Hitung Mundur Acara">
+            <div class="cd-box">
+              <span id="cd-days" class="cd-num">00</span>
+              <span class="cd-label">Hari</span>
+            </div>
+            <div class="cd-box">
+              <span id="cd-hours" class="cd-num">00</span>
+              <span class="cd-label">Jam</span>
+            </div>
+            <div class="cd-box">
+              <span id="cd-minutes" class="cd-num">00</span>
+              <span class="cd-label">Menit</span>
+            </div>
+            <div class="cd-box">
+              <span id="cd-seconds" class="cd-num">00</span>
+              <span class="cd-label">Detik</span>
+            </div>
+          </div>
+
+          <div id="event-cards" class="event-cards"></div>
+
+          <div class="address-block">
+            <p class="address-title">ALAMAT</p>
+            <p id="event-address" class="address-text"></p>
+            <div class="action-row">
+              <a id="maps-btn" class="pill-btn" href="#" target="_blank" rel="noopener noreferrer">
+                Lihat Lokasi
+              </a>
+              <a id="calendar-btn" class="pill-btn pill-btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+                Simpan Kalender
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Galeri -->
+        <section class="section section-gallery reveal">
+          <img src="assets/ornamen-bunga.png" alt="" class="ornamen-divider" aria-hidden="true" />
+          <h2 class="section-title font-script">a Portrait of</h2>
+          <p class="section-desc">
+            Every picture tells a story, and every moment holds a memory worth keeping
+          </p>
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </section>
+
+        <!-- Section 4: RSVP & Doa Ucapan -->
+        <section class="section section-rsvp reveal" id="rsvp">
+          <h2 class="section-title font-script">Rsvp &amp; Wishes</h2>
+          <p class="section-desc">
+            Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan kebahagiaan bagi kami.
+          </p>
+
+          <div class="rsvp-stats" aria-label="Ringkasan Kehadiran">
+            <div class="stat-pill">
+              <span id="stat-hadir" class="stat-num">0</span>
+              <span class="stat-label">Hadir</span>
+            </div>
+            <div class="stat-pill">
+              <span id="stat-tidak" class="stat-num">0</span>
+              <span class="stat-label">Tidak Hadir</span>
+            </div>
+            <div class="stat-pill">
+              <span id="stat-orang" class="stat-num">0</span>
+              <span class="stat-label">Tamu</span>
+            </div>
+          </div>
+
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <div class="field">
+              <label for="rsvp-nama">Nama Tamu</label>
+              <input id="rsvp-nama" name="nama" type="text" placeholder="Masukkan nama lengkap" required />
+            </div>
+
+            <div class="field">
+              <label>Konfirmasi Kehadiran</label>
+              <div class="attendance-toggle">
+                <label class="choice-pill">
+                  <input type="radio" name="status" value="Hadir" checked />
+                  <span>&#10003; Hadir</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="status" value="Tidak Hadir" />
+                  <span>&#10005; Tidak Hadir</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field" id="rsvp-jumlah-wrap">
+              <label for="rsvp-jumlah">Jumlah Tamu</label>
+              <select id="rsvp-jumlah" name="jumlah">
+                <option value="1">1 Orang</option>
+                <option value="2">2 Orang</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="rsvp-ucapan">Doa &amp; Ucapan</label>
+              <textarea id="rsvp-ucapan" name="ucapan" rows="3" placeholder="Tuliskan doa dan ucapan terbaik untuk kedua mempelai..."></textarea>
+            </div>
+
+            <input id="rsvp-website" name="website" type="text" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <button id="rsvp-submit-btn" class="pill-btn pill-btn-full" type="submit">
+              Kirim Konfirmasi
+            </button>
+            <p id="rsvp-feedback" class="form-feedback" role="status"></p>
+          </form>
+
+          <div id="wishes-list" class="wishes-list">
+            <p class="wishes-empty">Memuat ucapan...</p>
+          </div>
+        </section>
+
+        <!-- Section 5: Wedding Gift (Hidden by Default) -->
+        <section class="section section-gift reveal" id="gift">
+          <h2 class="section-title font-script">Wedding Gift</h2>
+          <p class="section-desc">
+            Doa restu Anda merupakan hadiah terindah bagi kami. Namun, apabila Anda ingin
+            memberikan tanda kasih kepada kedua mempelai, dapat melalui:
+          </p>
+
+          <button
+            id="toggle-gift-btn"
+            class="pill-btn e-amplop-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="gift-panel"
+          >
+            E-Amplop
+          </button>
+
+          <div id="gift-panel" class="gift-panel">
+            <div class="gift-panel-inner">
+              <div class="gift-box">
+                <div id="gift-cards" class="gift-cards"></div>
+
+                <!-- Opsional: Konfirmasi transfer/kado privat masuk ke Sheet -->
+                <button id="toggle-gift-confirm" class="link-subtle" type="button">
+                  Sudah mengirim tanda kasih? Konfirmasi di sini
+                </button>
+                <form id="gift-confirm-form" class="gift-confirm-form hidden">
+                  <select id="gift-bank" required>
+                    <option value="">Pilih Tujuan</option>
+                    <option value="BNI">BNI — a.n Nur Wakhidah</option>
+                    <option value="SeaBank">SeaBank — a.n Nur Wakhidah</option>
+                    <option value="Kirim Kado">Kirim Kado</option>
+                  </select>
+                  <input id="gift-sender" type="text" placeholder="Atas nama pengirim" required />
+                  <button type="submit" class="pill-btn pill-btn-full">Kirim Konfirmasi</button>
+                  <p id="gift-feedback" class="form-feedback" role="status"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Closing & Amplop Bawah -->
+        <section class="section section-closing reveal">
+          <p class="closing-text">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
+            berkenan hadir dan memberikan doa restu.
+          </p>
+          <p class="closing-regards">Kami yang berbahagia,</p>
+          <p class="closing-names font-script">Ida &amp; Abdul</p>
+        </section>
+      </article>
+      <!-- Lapisan 1: dinding & lidah segitiga belakang amplop -->
+        <div class="footer-env-back" aria-hidden="true"></div>
+
+        <!-- Lapisan 3: kantong depan amplop + wax seal -->
+        <div class="footer-env-front" aria-hidden="true">
+        <img src="assets/envelope-bottom.png" alt="" />
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Music Control -->
+  <button id="music-toggle" class="music-fab hidden" type="button" aria-label="Putar atau jeda musik">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+    </svg>
+  </button>
+
+  <!-- Lightbox Galeri -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup">&times;</button>
+    <img id="lightbox-img" src="" alt="Foto diperbesar" />
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
